@@ -12,8 +12,8 @@ sealed class CounterAction {}
 
 final class ShowSnackBar extends CounterAction {}
 
-// BlocAction
-final class CounterBloc extends BlocAction<CounterEvent, int, CounterAction> {
+// Bloc with BlocAction
+final class CounterBloc extends Bloc<CounterEvent, int> with BlocAction<int, CounterAction> {
   CounterBloc() : super(0) {
     on<CounterIncrementPressed>(_onIncrement);
   }
@@ -31,7 +31,7 @@ final class CounterBloc extends BlocAction<CounterEvent, int, CounterAction> {
 // Observer for monitoring actions
 class MyBlocObserver extends BlocActionObserver {
   @override
-  void onAction(Bloc<dynamic, dynamic> bloc, Object? action) {
+  void onAction(BlocBase<dynamic> bloc, Object? action) {
     super.onAction(bloc, action);
     debugPrint('Action: $action from ${bloc.runtimeType}');
   }
