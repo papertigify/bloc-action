@@ -1,6 +1,10 @@
 # Bloc Action
 
-A Flutter package that extends [flutter_bloc](https://pub.dev/packages/flutter_bloc) to support one-time side effects called "actions". Actions are perfect for triggering UI side effects like showing snackbars or performing navigation - things that should happen once.
+[![Pub Version](https://img.shields.io/pub/v/bloc_action)](https://pub.dev/packages/bloc_action)
+[![Dart SDK Version](https://badgen.net/pub/sdk-version/bloc_action)](https://pub.dev/packages/bloc_action)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+
+Extends [flutter_bloc](https://pub.dev/packages/flutter_bloc) to support one-time side effects called "actions". Actions are perfect for triggering UI side effects like showing snackbars or performing navigation - things that should happen once.
 
 ## Features
 
@@ -140,3 +144,13 @@ MultiBlocListener(
 ## Additional Information
 
 This package is designed to work seamlessly with the existing flutter_bloc ecosystem. All standard flutter_bloc widgets (`BlocProvider`, `BlocBuilder`, `BlocConsumer`, etc.) work normally with `BlocAction`.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

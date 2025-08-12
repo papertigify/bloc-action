@@ -1,6 +1,9 @@
 name: bloc_action
-description: Bloc action package.
-version: 0.0.1
+description: Extends flutter_bloc to support one-time side effects called "actions".
+version: 0.1.0
+homepage: https://github.com/papertigify/bloc_action
+repository: https://github.com/papertigify/bloc_action
+documentation: https://github.com/papertigify/bloc_action#readme
 
 environment:
   sdk: ^3.7.2
@@ -10,3 +13,12 @@ dependencies:
     sdk: flutter
   flutter_bloc: ^9.1.1
   nested: ^1.0.0
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+
+topics:
+  - bloc
+  - flutter-bloc
+  - state-management
+  - side-effects
