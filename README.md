@@ -23,12 +23,12 @@ sealed class CounterAction {}
 final class ShowSnackBar extends CounterAction {}
 ```
 
-### 2. Create a BlocAction
+### 2. Implement business logic
 
-Instead of extending `Bloc`, extend `BlocAction`:
+Use `BlocAction` with `Bloc`:
 
 ```dart
-class CounterBloc extends BlocAction<CounterEvent, int, CounterAction> {
+class CounterBloc extends Bloc<CounterEvent, int> with BlocAction<int, CounterAction> {
   CounterBloc() : super(0) {
     on<CounterIncrementPressed>(_onIncrement);
   }
@@ -44,11 +44,29 @@ class CounterBloc extends BlocAction<CounterEvent, int, CounterAction> {
 }
 ```
 
+Use `BlocAction` with `Cubit`:
+
+```dart
+class CounterCubit extends Cubit<int> with BlocAction<int, CounterAction> {
+  CounterCubit() : super(0);
+
+  void increment() {
+    emit(state + 1);
+    
+    // Emit an action for one-time side effects
+    if (state == 10) {
+      action(ShowSnackBar());
+    }
+  }
+}
+```
+
 ### 3. Listen to Actions in the UI
 
 Use `BlocActionListener` to react to actions:
 
 ```dart
+// Bloc with BlocAction
 class CounterPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -74,6 +92,33 @@ class CounterPage extends StatelessWidget {
     );
   }
 }
+
+// Cubit with BlocAction
+class CounterPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return BlocActionListener<CounterCubit, CounterAction>(
+      actionListener: (context, action) {
+        switch (action) {
+          case ShowSnackBar():
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Congrats!')));
+        }
+      },
+      child: BlocBuilder<CounterCubit, int>(
+        builder: (context, count) {
+          return Scaffold(
+            appBar: AppBar(title: const Text('Counter')),
+            body: Center(child: Text('$count')),
+            floatingActionButton: FloatingActionButton(
+              onPressed: () => context.read<CounterCubit>().increment(),
+              child: const Icon(Icons.add),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
 ```
 
 ### 4. Set up Action Observability (Optional)
@@ -85,7 +130,7 @@ Monitor all actions across your app with `BlocActionObserver`:
 // plus action monitoring capabilities
 class MyBlocObserver extends BlocActionObserver {
   @override
-  void onAction(Bloc<dynamic, dynamic> bloc, Object? action) {
+  void onAction(BlocBase<dynamic> bloc, Object? action) {
     super.onAction(bloc, action);
     debugPrint('Action: $action from ${bloc.runtimeType}');
   }
