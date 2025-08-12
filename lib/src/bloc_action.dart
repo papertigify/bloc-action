@@ -18,10 +18,7 @@ abstract interface class ActionEmittable<Action> {
 abstract interface class EmittableStreamableActionSource<Action>
     implements ActionStreamable<Action>, ActionEmittable<Action> {}
 
-abstract base class BlocAction<Event, State, Action> extends Bloc<Event, State>
-    implements EmittableStreamableActionSource<Action> {
-  BlocAction(super.initialState);
-
+base mixin BlocAction<State, Action> on BlocBase<State> implements EmittableStreamableActionSource<Action> {
   final _actionController = StreamController<Action>.broadcast();
 
   @override

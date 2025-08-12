@@ -9,5 +9,5 @@ abstract class BlocActionObserver extends BlocObserver {
   /// [onAction] is called before the [action] is emitted.
   @protected
   @mustCallSuper
-  void onAction(Bloc<dynamic, dynamic> bloc, Object? action) {}
+  void onAction(BlocBase<dynamic> bloc, Object? action) {}
 }
