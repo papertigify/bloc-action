@@ -1,5 +1,4 @@
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+library bloc_action;
+
+export 'src/bloc_action.dart';
+export 'src/bloc_action_listener.dart';
