@@ -9,8 +9,7 @@ import 'package:nested/nested.dart';
 typedef BlocActionWidgetListener<Action> = void Function(BuildContext context, Action action);
 
 class BlocActionListener<B extends ActionStreamable<Action>, Action> extends SingleChildStatefulWidget {
-  const BlocActionListener({required this.actionListener, Key? key, this.bloc, this.child})
-    : super(key: key, child: child);
+  const BlocActionListener({required this.actionListener, super.key, this.bloc, this.child}) : super(child: child);
 
   final B? bloc;
   final BlocActionWidgetListener<Action> actionListener;
