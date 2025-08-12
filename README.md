@@ -63,10 +63,10 @@ class CounterCubit extends Cubit<int> with BlocAction<int, CounterAction> {
 
 ### 3. Listen to Actions in the UI
 
-Use `BlocActionListener` to react to actions:
+Use `BlocActionListener` to react to actions.
 
+Bloc with BlocAction:
 ```dart
-// Bloc with BlocAction
 class CounterPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -92,8 +92,10 @@ class CounterPage extends StatelessWidget {
     );
   }
 }
+```
 
-// Cubit with BlocAction
+Cubit with BlocAction:
+```dart
 class CounterPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
